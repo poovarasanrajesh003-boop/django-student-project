@@ -1,0 +1,23 @@
+<html>
+    <head>
+        <title>Student Search</title>
+    </head>
+    <body>
+        <h1>Search Student</h1>
+
+        <form method="GET">
+            <input type="text" name="q" placeholder="Enter Student Name">
+            <button type="submit">Search</button>
+        </form>
+        <h2>Search Results</h2>
+
+        {% for student in students %}
+        <p>Name: {{student.name}}</p>
+        <p>Age: {{student.age}}</p>
+        <p>Email: {{student.email}}</p>
+        <hr>
+        {% empty %}
+        <p>No Student Found</p>
+        {% endfor %}
+    </body>
+</html>

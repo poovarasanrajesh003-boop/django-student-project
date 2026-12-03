@@ -1,0 +1,24 @@
+<html>
+    <head>
+        <title>Employee Search</title>
+    </head>
+    <body>
+        <h1>Search Employee</h1>
+
+        <form method="GET">
+            <input type="text" name="q" placeholder="Enter Student Name">
+            <button type="submit">Search</button>
+        </form>
+        <h2>Search Results</h2>
+
+        {% for employee in employees %}
+        <p>Name: {{employee.name}}</p>
+        <p>Age: {{employee.age}}</p>
+        <p>Email: {{employee.email}}</p>
+        <p>Salary: {{employee.salary}}</p>
+        <hr>
+        {% empty %}
+        <p>No Employee Found</p>
+        {% endfor %}
+    </body>
+</html>

@@ -1,0 +1,45 @@
+<html>
+    <head>
+        <title>All Details</title>
+    </head>
+    <body>
+        <h1>Student Details</h1>
+        <p>Total Student: {{ student.count }}</p>
+        <table border="1">
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+            </tr>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name}}</td>
+                <td>{{ student.age}}</td>
+                <td>{{ student.email}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <hr>
+
+        <h1>Employee Details</h1>
+        <p>Total Employee:{{ Employee.count }}</p>
+        <table border="1">
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Salary</th>
+                
+            </tr>
+            {% for employee in employees %}
+            <tr>
+                <td>{{ employee.name }}</td>
+                <td>{{ employee.age }}</td>
+                <td>{{ employee.email }}</td>
+                <td>{{ employee.salary }}</td>
+              
+            </tr>
+            {% endfor%}
+        </table>
+    </body>
+</html>

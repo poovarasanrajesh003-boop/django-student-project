@@ -1,0 +1,15 @@
+<html>
+    <head>
+        <title>Employee Registration</title>
+    </head>
+    <body>
+        <h1>Employee Registration Form</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Register</button>
+        </form>
+    </body>
+</html>
+

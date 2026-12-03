@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Stdent Details</title>
+    </head>
+    <body>
+        <h1>Student Details</h1>
+        <p>Total Students: {{ students.count }}</p>
+        <form method="GET">
+        <input type="text"  name="search" placeholder="Search Name or Email">
+        <input type="number"  name="age" placeholder="Enter Age">
+        <select name="sort">
+            <option value="">Select Sorting</option>
+            <option value="name">Name A-Z</option>
+            <option value="-name">Name Z-A</option>
+            <option value="age">Age Low to HIgh</option>
+            <option value="-age">Age High to Low</option>
+        </select>
+        <button type="submit">Apply</button>
+        </form>
+        <table border="1">
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Profile Image</th>
+            </tr>
+           
+            {% for student in students %}
+            
+            <tr>
+                <td>{{ student.name}}</td>
+                <td>{{ student.age}}</td>
+                <td>{{ student.email}}</td>
+                <td>{% if student.profile_photo %}
+                    <img src="{{ student.profile_photo.url }}" width="75" height="75" alt="profile_photo">
+                    {% else %}
+                        No Image
+                    {% endif%}
+                </td>
+                <td>
+                    <a href="{% url 'student_edit' student.pk %}">Edit</a>
+
+                    <a href="{% url 'student_delete' student.pk %}">Delete</a>
+                </td>
+            </tr>
+            {% endfor%}
+        </table>
+
+        <div class="pagination">
+            {% if students.has_previous %}
+            <a href="?page=1">First</a>
+            <a href="?page={{ students.previous_page_number }}">Previous</a>
+            {% endif %}
+            <span>page {{ students.number }} of {{students.paginator.num_pages }}</span>
+            {% if students.has_next %}
+            <a href="?page={{ students.next_page_number }}">Next</a>
+
+            <a href="?page={{ students.paginator.num_pages }}">Last</a>
+            {% endif %}
+        </div>
+    </body>
+</html>
