@@ -1,48 +1,218 @@
-<html>
-    <head>
-        {% if messages %}
-            {% for message in messages %}
-                <div class="alert alert-success">{{ message }}</div>
-            {% endfor %}
-        {% endif %}
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-        <title>Student List</title>
-        
-    <body>
-        <h1>Student Details</h1>
-        <h3>Total Students: {{ total_students }}</h3>
-        <br>
-        <button><a href="{% url 'student_create' %}">Add Student</a> </button>
-        <br>
-        <table class="table table-bordered table-striped table-hover">
-            <tr>
-                <th>Name</th>
-                <th>Age</th>
-                <th>Email</th>
-                <th>Actions</th>
-            </tr>
-            {% for student in students %}
-            <tr>
-                <td>{{ student.name }}</td>
-                <td>{{ student.age }}</td>
-                <td>{{ student.email }}</td>
-                <td>
-                     
-            <a href="{% url 'student_detail' student.pk %}">View</a> 
-            <a href="{% url 'student_update' student.pk %}">Edit</a> 
-            <a href="{% url 'student_delete' student.pk %}">Delete</a>
-            </td>
-            </tr>
-            {% empty %}
-            <tr>
-                <td colspan="4">No Students Found</td>
-            </tr>
-            {% endfor %}
-        </table>
-        <form  method="POST" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit">Logout</button>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+    href="{% static 'css/student.css' %}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <span class="navbar-brand">
+            Student Management
+        </span>
+    </div>
+</nav>
+
+<div class="container main-container">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close"
+                data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="dashboard-card">
+
+        <!-- Page Heading -->
+
+        <div class="d-flex justify-content-between
+        align-items-center flex-wrap mb-4">
+
+            <div>
+                <h2 class="page-title">Student Details</h2>
+                <p class="text-muted mb-0">
+                    Manage your student records
+                </p>
+            </div>
+            {% if perms.myapp.add_student %}
+            <a href="{% url 'student_create' %}"
+               class="btn btn-primary px-4 py-2">
+                + Add Student
+            </a>
+            {% endif %}
+        </div>
+
+        <!-- Search Section -->
+
+        <form method="GET" class="search-box">
+
+            <div class="row g-2">
+
+                <div class="col-md-5">
+                    <input type="text"
+                           name="search"
+                           class="form-control"
+                           placeholder="Search student by name or email..."
+                           value="{{ request.GET.search }}">
+                </div>
+
+                <div class="col-md-3">
+                    <input type="number"
+                           name="age"
+                           class="form-control"
+                           placeholder="Enter Age"
+                           min="18"
+                           value="{{ request.GET.age }}">
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit"
+                    class="btn btn-primary w-100">
+                        Search
+                    </button>
+                </div>
+
+                <div class="col-md-2">
+                    <a href="{% url 'student_list' %}"
+                    class="btn btn-secondary w-100">
+                        Reset
+                    </a>
+                </div>
+
+            </div>
+
         </form>
 
-    </body>
+        <!-- Total Students -->
+
+        <div class="total-card">
+
+            <h5>Total Students</h5>
+
+            <h2>{{ total_students }}</h2>
+
+        </div>
+
+        <!-- Student Table -->
+
+        <div class="table-responsive">
+
+            <table class="table student-table align-middle">
+
+                <thead>
+                    <tr>
+                        
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Email</th>
+                        <th>Photo</th>
+                        <th>Resume</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.age }}</td>
+                        <td>{{ student.email }}</td>
+
+                        <td>
+                            {% if student.profile_photo %}
+                            <img src="{{ student.profile_photo.url }}" 
+                            class="student-photo">
+                            {% else %}
+                                No Photo
+                            {% endif%}
+                        </td>
+                        <td>
+                            {% if student.resume %}
+                            <a href="{{ student.resume.url }}"
+                            target="_blank"
+                            class="btn btn-sm btn-primary">View Resume</a>
+                            {% else %}
+                                No Resume
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="d-flex flex-wrap gap-2">
+                            <a href="{% url 'student_detail' student.pk %}"
+                            class="btn btn-view"> 
+                                View
+                            </a>
+                            {% if perms.myapp.change_student %}
+                            <a href="{% url 'student_update' student.pk %}"
+                            class="btn btn-edit">
+                                Edit
+                            </a>
+                            {% endif %}
+
+                            {% if perms.myapp.delete_student %}
+                            <a href="{% url 'student_delete' student.pk %}"
+                            class="btn btn-delete">
+                                Delete
+                            </a>
+                            {% endif %}
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-44">
+                            No Students Found
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Logout -->
+
+        <div class="logout-section">
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-dark px-4">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
 </html>

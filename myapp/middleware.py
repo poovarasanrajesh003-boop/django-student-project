@@ -10,8 +10,14 @@ class MyCustomMiddleware:
         if request.path.startswith('/api/'):
             return self.get_response(request)
 
+        allowed_paths = ['/accounts/login', '/signup/', '/admin/login',]
+
         if not request.user.is_authenticated:
-            if request.path not in [ '/accounts/login/', '/signup/']:
+            if (request.path not in  allowed_paths
+                and not
+            request.path.startswith('/static/')
+                and not
+            request.path.startswith('/media/')):
                 return redirect('/accounts/login/')
         
 

@@ -1,5 +1,5 @@
 from django import forms
-from .models import Student,Employee
+from .models import Student
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 
@@ -11,7 +11,7 @@ class StudentForm(forms.ModelForm):
 
         widgets = {'name':
                 forms.TextInput(attrs={'class': 'form-control',
-                                       'placeholder':'Enter ypur name'}),
+                                       'placeholder':'Enter your name'}),
             
     
             'age':
@@ -29,69 +29,32 @@ class StudentForm(forms.ModelForm):
             name = self.cleaned_data['name']
             if len(name.strip()) < 3:
                 raise forms.ValidationError("Name must contain 3 characters")
-            return name
+            return name.strip()
 
     def clean_age(self):
             age = self.cleaned_data['age']
             if age < 18:
-                raise forms.ValidationError("age must be 18 or above")
+                raise forms.ValidationError("Age must be 18 or above")
             return age
 
     def clean_email(self):
              email = self.cleaned_data['email']
 
-             if not email.endswith('@gmail.com'):
+             if not email.lower().endswith('@gmail.com'):
                   raise forms.ValidationError("Please enter Gmail address") 
              return email     
 
-    
-
-
-
-class EmployeeForm(forms.ModelForm):
-    class Meta:
-        model = Employee
-        fields = ['name','age','salary','email','resume', 'profile_photo']
-
-        widgets = {
-            'name': forms.TextInput(attrs={'class': 'form-control'}),
-        
-
-            'age':
-            forms.NumberInput(attrs={'class': 'form-control'}),
-        
-
-            'email':
-            forms.EmailInput(attrs={'class': 'form-control'}),
-
-            'salary': forms.NumberInput(attrs={'class':'form-control'}),
-        }
-       
-
-        lables = {'name':'Employee Full Name',
-                 'age': 'Employee Age',
-                 'email':'Employee Email'}
-
-        error_messages = {
-             'name':{'required':'Please enter your name',},
-             'age':{'required':'Please enter your age',},
-             'email':{'required':'Please enter your email',
-                      'invalid': 'Enter a vaild email'},
-        }
 
 class SignupForm(UserCreationForm):
              
-        class meta:
+        class Meta:
             model = User
-            fields = ['username','password1', 'password2']
+            fields = ['username']
 
-            widgets = {
-                'username' :forms.TextInput(attrs={'class':'form-control'}),
-                'password1' :forms.PasswordInput(attrs={'class':'form-control'}),
-                'password2' :forms.PasswordInput(attrs={'class':'form-control'}),
-            }
+            
         def __init__(self, *args, **kwargs):
                 super().__init__(*args, **kwargs)
+                
                 for field in self.fields.values():
                     field.widget.attrs.update({'class': 'form-control'})
 

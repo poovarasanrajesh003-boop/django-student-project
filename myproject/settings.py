@@ -53,7 +53,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'myapp.middleware.MyCustomMiddleware',
+    
 ]
 
 ROOT_URLCONF = 'myproject.urls'
@@ -81,8 +81,12 @@ WSGI_APPLICATION = 'myproject.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'student_db',
+        'USER':'root',
+        'PASSWORD':'nasaravoop',
+        'HOST':'localhost',
+        'PORT':'3306'
     }
 }
 
@@ -147,9 +151,7 @@ REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS':
     'rest_framework.pagination.PageNumberPagination',
     'PAGE_SIZE': 5,
-    'PAGE_SIZE_QUERY_PARAM': 'page_size',
-    'MAX_PAGE_SIZE': 13,
-
+    
     'DEFAULT_VERSIONING_CLASS':
     'rest_framework.versioning.URLPathVersioning',
 
