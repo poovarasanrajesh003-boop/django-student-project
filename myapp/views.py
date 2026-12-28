@@ -112,13 +112,17 @@ class CustomLogoutView(LogoutView):
 #API list & create
 class StudentAPIListView(ListCreateAPIView):
     queryset = Student.objects.all()
-    serializer_class = StudentSerializer  
+    serializer_class = StudentSerializer 
+    permission_classes = [IsOwerOrReadOnly]
+
+def perform_create(self, serializer):
+    serializer.save(user=self.request.user)
 
 # API Retrieve, Update & Delete
 class StudentAPIUpdateView(RetrieveUpdateDestroyAPIView):
     queryset = Student.objects.all()
-    serializer_class = StudentSerializer 
-
+    serializer_class = StudentSerializer
+    permission_classes = [IsOwerOrReadOnly]
 
 #API Viewset
 @method_decorator(cache_page(60), name='dispatch')
